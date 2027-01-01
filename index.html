@@ -7,9 +7,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./assets/logo-dulce-latido-192.png" />
   <title>Dulce Latido · Acompañamiento y estimulación</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Fuente Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -32,78 +30,27 @@
     };
   </script>
   <style>
-    body {
-      background-color: #EEF2F5;
-      color: #2D3748;
-      font-family: 'Inter', sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .app-shell {
-      max-width: 480px;
-      min-height: 100vh;
-      margin: 0 auto;
-      background-color: #FAFAFC;
-      box-shadow: 0 10px 40px rgba(45, 55, 72, 0.08);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-    }
+    body { background-color: #EEF2F5; color: #2D3748; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+    .app-shell { max-width: 480px; min-height: 100vh; margin: 0 auto; background-color: #FAFAFC; box-shadow: 0 10px 40px rgba(45, 55, 72, 0.08); position: relative; display: flex; flex-direction: column; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .fade-in { animation: fadeIn 0.25s ease-out; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .splash-hide {
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.45s ease;
-    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
 <body>
 
-  <!-- Contenedor principal mobile-first -->
-  <div class="app-shell pb-24">
+  <div class="app-shell">
 
-    <!-- Splash Screen breve -->
-    <div id="splash" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-warmbg transition-opacity duration-500" style="max-width:480px;margin:0 auto;">
-      <div class="w-28 h-28 mb-4">
-        <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <!-- Mitad izquierda corazón (celeste) cruzando abajo -->
-          <path d="M60 36 C50 16, 16 20, 18 52 C20 76, 48 92, 74 106" fill="none" stroke="#8ECAE6" stroke-width="5.5" stroke-linecap="round"/>
-          <!-- Mitad derecha corazón (rosa) cruzando abajo -->
-          <path d="M60 36 C70 16, 104 20, 102 52 C100 76, 72 92, 46 106" fill="none" stroke="#F4A6C1" stroke-width="5.5" stroke-linecap="round"/>
-          <!-- Estrellitas lila y amarillo -->
-          <path d="M35 44 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" fill="#B39DDB"/>
-          <path d="M84 42 l1.8 4.2 l4.2 1.8 l-4.2 1.8 l-1.8 4.2 l-1.8 -4.2 l-4.2 -1.8 l4.2 -1.8 z" fill="#FFE082"/>
-          <circle cx="42" cy="70" r="2.2" fill="#FFE082"/>
-          <circle cx="80" cy="68" r="2" fill="#B39DDB"/>
-          <!-- Chupete verde agua + boquilla amarillo suave -->
-          <g transform="translate(60, 62) rotate(-25)">
-            <ellipse cx="0" cy="-14" rx="8.5" ry="11" fill="#FFE082" stroke="#E8B93D" stroke-width="2"/>
-            <rect x="-15" y="-4" width="30" height="12" rx="6" fill="#64C2B8" stroke="#48A59B" stroke-width="2"/>
-            <circle cx="0" cy="2" r="4" fill="#E6F7F5"/>
-            <circle cx="-9" cy="2" r="2" fill="#FAFAFC"/>
-            <circle cx="9" cy="2" r="2" fill="#FAFAFC"/>
-            <path d="M-8 8 C-10 20, 10 20, 8 8" fill="none" stroke="#64C2B8" stroke-width="4" stroke-linecap="round"/>
-          </g>
-        </svg>
-      </div>
-      <h1 class="text-2xl font-extrabold tracking-tight text-graphite">Dulce Latido</h1>
-      <p class="text-xs font-medium text-gray-500 mt-1">Acompañamiento y estimulación</p>
-    </div>
-
-    <!-- Header fijo -->
-    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-gray-100 px-4 pt-3 pb-2">
-      <div class="flex items-center justify-between gap-2">
-        <!-- Logo + Nombre -->
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 shrink-0 rounded-2xl bg-warmbg flex items-center justify-center border border-gray-100 shadow-sm">
-            <svg viewBox="0 0 120 120" class="w-8 h-8" xmlns="http://www.w3.org/2000/svg">
-              <path d="M60 36 C50 16, 16 20, 18 52 C20 76, 48 92, 74 106" fill="none" stroke="#8ECAE6" stroke-width="6.5" stroke-linecap="round"/>
-              <path d="M60 36 C70 16, 104 20, 102 52 C100 76, 72 92, 46 106" fill="none" stroke="#F4A6C1" stroke-width="6.5" stroke-linecap="round"/>
+    <!-- ==================== 1. PANTALLA DE REGISTRO / LOGIN ==================== -->
+    <div id="authScreen" class="flex-1 flex flex-col px-5 py-8 justify-between fade-in">
+      <div class="space-y-6">
+        <!-- Logo y título -->
+        <div class="text-center">
+          <div class="w-24 h-24 mx-auto mb-3 rounded-3xl bg-white border border-gray-100 shadow-sm flex items-center justify-center">
+            <svg viewBox="0 0 120 120" class="w-20 h-20" xmlns="http://www.w3.org/2000/svg">
+              <path d="M60 36 C50 16, 16 20, 18 52 C20 76, 48 92, 74 106" fill="none" stroke="#8ECAE6" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M60 36 C70 16, 104 20, 102 52 C100 76, 72 92, 46 106" fill="none" stroke="#F4A6C1" stroke-width="5.5" stroke-linecap="round"/>
               <path d="M35 44 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" fill="#B39DDB"/>
               <path d="M84 42 l1.8 4.2 l4.2 1.8 l-4.2 1.8 l-1.8 4.2 l-1.8 -4.2 l-4.2 -1.8 l4.2 -1.8 z" fill="#FFE082"/>
               <g transform="translate(60, 62) rotate(-25)">
@@ -114,703 +61,309 @@
               </g>
             </svg>
           </div>
-          <div class="leading-tight">
-            <h1 class="text-base font-extrabold text-graphite">Dulce Latido</h1>
-            <p class="text-[11px] text-gray-400 font-medium">Acompañamiento y estimulación</p>
+          <h1 class="text-2xl font-extrabold text-graphite">Dulce Latido</h1>
+          <p class="text-xs text-gray-500 mt-1">Embarazo hasta 5 años 11 meses · Salud, estimulación y crianza</p>
+        </div>
+
+        <!-- Tabs: Crear cuenta / Iniciar sesión -->
+        <div class="bg-white rounded-3xl p-5 border border-gray-100 shadow-sm space-y-4">
+          <div class="grid grid-cols-2 gap-1.5 bg-gray-100 p-1 rounded-2xl">
+            <button type="button" id="authTabRegister" onclick="setAuthMode('register')" class="py-2 rounded-xl text-xs font-bold bg-white text-graphite shadow-sm transition">Crear cuenta</button>
+            <button type="button" id="authTabLogin" onclick="setAuthMode('login')" class="py-2 rounded-xl text-xs font-bold text-gray-500 transition">Iniciar sesión</button>
+          </div>
+
+          <form onsubmit="handleAuthSubmit(event)" class="space-y-3">
+            <div id="authNameWrap">
+              <label class="text-[11px] font-bold text-gray-600">Tu nombre</label>
+              <input id="authName" type="text" placeholder="Ej: Carolina Pérez" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl border border-gray-200 text-sm focus:outline-none focus:border-aqua" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-gray-600">Correo electrónico</label>
+              <input id="authEmail" type="email" required placeholder="tu@correo.com" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl border border-gray-200 text-sm focus:outline-none focus:border-aqua" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-gray-600">Contraseña</label>
+              <input id="authPassword" type="password" required minlength="4" placeholder="Mínimo 4 caracteres" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl border border-gray-200 text-sm focus:outline-none focus:border-aqua" />
+            </div>
+            <div id="authCountryWrap">
+              <label class="text-[11px] font-bold text-gray-600">País (para calendario de vacunas y controles)</label>
+              <select id="authCountry" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl border border-gray-200 text-sm bg-white focus:outline-none focus:border-aqua">
+                <option value="CL">🇨🇱 Chile</option>
+                <option value="AR">🇦🇷 Argentina</option>
+                <option value="MX">🇲🇽 México</option>
+              </select>
+            </div>
+            <button type="submit" id="authSubmitBtn" class="w-full py-3 rounded-2xl bg-aqua hover:bg-aqua-dark text-white font-bold text-sm shadow-sm transition active:scale-95">
+              Crear mi cuenta gratis
+            </button>
+          </form>
+        </div>
+
+        <!-- Planes de suscripción -->
+        <div class="space-y-2.5">
+          <p class="text-xs font-extrabold text-graphite text-center">Planes Dulce Latido Premium</p>
+          <div class="grid grid-cols-2 gap-3">
+            <!-- Plan Mensual -->
+            <div class="bg-white rounded-3xl p-4 border border-gray-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] font-bold uppercase text-gray-400">Mensual</span>
+                <p class="text-xl font-extrabold text-graphite mt-0.5">$4.990</p>
+                <p class="text-[10px] text-gray-500">CLP / mes</p>
+              </div>
+              <button onclick="openPayment('mensual')" class="mt-3 w-full py-2 rounded-xl bg-aqua-light text-aqua-dark font-bold text-[11px] hover:bg-aqua hover:text-white transition">
+                Pagar mensual
+              </button>
+            </div>
+            <!-- Plan Anual -->
+            <div class="bg-gradient-to-br from-pinkp-light to-lilac-light rounded-3xl p-4 border-2 border-pinkp shadow-sm flex flex-col justify-between relative">
+              <span class="absolute -top-2.5 right-3 bg-pinkp text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full">AHORRA $9.880</span>
+              <div>
+                <span class="text-[10px] font-bold uppercase text-pinkp-dark">Anual</span>
+                <p class="text-xl font-extrabold text-graphite mt-0.5">$50.000</p>
+                <p class="text-[10px] text-gray-600">CLP / año</p>
+              </div>
+              <button onclick="openPayment('anual')" class="mt-3 w-full py-2 rounded-xl bg-pinkp text-white font-bold text-[11px] hover:bg-pinkp-dark transition">
+                Pagar anual
+              </button>
+            </div>
           </div>
         </div>
-        <!-- Selector de país + botón Co-parenting -->
-        <div class="flex items-center gap-1.5">
-          <select id="countrySelect" onchange="changeCountry(this.value)" class="text-xs font-semibold bg-skyp-light text-graphite border border-skyp/40 rounded-xl px-2 py-1.5 focus:outline-none">
-            <option value="CL">🇨🇱 CL</option>
-            <option value="AR">🇦🇷 AR</option>
-            <option value="MX">🇲🇽 MX</option>
-          </select>
-          <button onclick="openCoparentingModal()" title="Co-parenting" class="w-8 h-8 rounded-xl bg-lilac-light text-lilac-dark flex items-center justify-center border border-lilac/30 active:scale-95 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
-            </svg>
-          </button>
+      </div>
+
+      <p class="text-[10px] text-center text-gray-400 mt-6">
+        © 2027 Dulce Latido · Estrella Austral Consultores
+      </p>
+    </div>
+
+    <!-- ==================== 2. APP PRINCIPAL (POST-LOGIN) ==================== -->
+    <div id="appScreen" class="hidden flex-1 flex flex-col pb-24">
+      <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-gray-100 px-4 pt-3 pb-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <div class="w-9 h-9 shrink-0 rounded-2xl bg-warmbg flex items-center justify-center border border-gray-100">
+              <svg viewBox="0 0 120 120" class="w-7 h-7" xmlns="http://www.w3.org/2000/svg">
+                <path d="M60 36 C50 16, 16 20, 18 52 C20 76, 48 92, 74 106" fill="none" stroke="#8ECAE6" stroke-width="6.5" stroke-linecap="round"/>
+                <path d="M60 36 C70 16, 104 20, 102 52 C100 76, 72 92, 46 106" fill="none" stroke="#F4A6C1" stroke-width="6.5" stroke-linecap="round"/>
+                <g transform="translate(60, 62) rotate(-25)">
+                  <ellipse cx="0" cy="-14" rx="8.5" ry="11" fill="#FFE082" stroke="#E8B93D" stroke-width="2"/>
+                  <rect x="-15" y="-4" width="30" height="12" rx="6" fill="#64C2B8" stroke="#48A59B" stroke-width="2"/>
+                </g>
+              </svg>
+            </div>
+            <div class="leading-tight">
+              <h1 class="text-sm font-extrabold text-graphite">Dulce Latido</h1>
+              <p id="userGreeting" class="text-[10px] text-gray-400 font-medium">Hola</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button onclick="openModal('plansModal')" class="px-2.5 py-1.5 rounded-xl bg-sun-light border border-sun/60 text-[10px] font-extrabold text-graphite">
+              ⭐ Planes
+            </button>
+            <select id="countrySelect" onchange="changeCountry(this.value)" class="text-[11px] font-semibold bg-skyp-light text-graphite border border-skyp/40 rounded-xl px-1.5 py-1.5">
+              <option value="CL">🇨🇱 CL</option>
+              <option value="AR">🇦🇷 AR</option>
+              <option value="MX">🇲🇽 MX</option>
+            </select>
+            <button onclick="logout()" title="Cerrar sesión" class="w-8 h-8 rounded-xl bg-gray-100 text-gray-500 flex items-center justify-center text-xs font-bold">
+              ⎋
+            </button>
+          </div>
         </div>
-      </div>
 
-      <!-- Chips horizontales de perfiles -->
-      <div id="profileChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar mt-3 pb-1">
-        <!-- Se renderizan con JS -->
-      </div>
-    </header>
+        <div id="profileChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar mt-3 pb-1"></div>
+      </header>
 
-    <!-- Contenido dinámico por pestaña -->
-    <main id="mainContent" class="flex-1 px-4 pt-4 pb-6 fade-in"></main>
+      <main id="mainContent" class="flex-1 px-4 pt-4 pb-6 fade-in"></main>
 
-    <!-- Navegación inferior fija -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white/95 backdrop-blur border-t border-gray-100 px-2 py-2 flex items-center justify-around z-30">
-      <button onclick="switchTab('inicio')" data-tab="inicio" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-2xl text-[11px] font-semibold transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-        <span>Inicio</span>
-      </button>
-      <button onclick="switchTab('estimulacion')" data-tab="estimulacion" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-2xl text-[11px] font-semibold transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        <span>Estímulo</span>
-      </button>
-      <button onclick="switchTab('hitos')" data-tab="hitos" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-2xl text-[11px] font-semibold transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        <span>Hitos</span>
-      </button>
-      <button onclick="switchTab('salud')" data-tab="salud" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-2xl text-[11px] font-semibold transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-        <span>Salud</span>
-      </button>
-      <button onclick="switchTab('sos')" data-tab="sos" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-2xl text-[11px] font-semibold transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
-        <span>SOS</span>
-      </button>
-    </nav>
+      <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white/95 backdrop-blur border-t border-gray-100 px-2 py-2 flex items-center justify-around z-30">
+        <button onclick="switchTab('inicio')" data-tab="inicio" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-2xl text-[11px] font-semibold">🏠<span>Inicio</span></button>
+        <button onclick="switchTab('estimulacion')" data-tab="estimulacion" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-2xl text-[11px] font-semibold">🎬<span>Estímulo</span></button>
+        <button onclick="switchTab('hitos')" data-tab="hitos" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-2xl text-[11px] font-semibold">✅<span>Hitos</span></button>
+        <button onclick="switchTab('salud')" data-tab="salud" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-2xl text-[11px] font-semibold">🩺<span>Salud</span></button>
+        <button onclick="switchTab('sos')" data-tab="sos" class="nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-2xl text-[11px] font-semibold">💛<span>SOS</span></button>
+      </nav>
+    </div>
   </div>
 
-  <!-- Toast de notificaciones (reemplaza alert) -->
+  <!-- Toast -->
   <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] hidden bg-graphite text-white text-xs font-semibold px-4 py-2.5 rounded-2xl shadow-lg"></div>
 
-  <!-- Modal: Agregar / Editar Perfil -->
-  <div id="profileModal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <!-- Modal: Planes y Pagos -->
+  <div id="plansModal" class="fixed inset-0 z-50 hidden bg-black/40 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[400px] rounded-3xl p-5 fade-in space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-extrabold text-graphite">Planes Premium</h2>
+        <button onclick="closeModal('plansModal')" class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-gray-500">Acceso completo a estimulación con videos, hitos, calendario de salud y co-parenting para todos tus hijos.</p>
+      <div class="space-y-3">
+        <div class="border border-gray-200 rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-gray-500">PLAN MENSUAL</p>
+            <p class="text-xl font-extrabold text-graphite">$4.990 <span class="text-xs font-medium text-gray-400">CLP/mes</span></p>
+          </div>
+          <button onclick="openPayment('mensual')" class="px-4 py-2.5 rounded-xl bg-aqua text-white text-xs font-bold">Pagar</button>
+        </div>
+        <div class="border-2 border-pinkp bg-pinkp-light rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-pinkp-dark">PLAN ANUAL · Ahorras $9.880</p>
+            <p class="text-xl font-extrabold text-graphite">$50.000 <span class="text-xs font-medium text-gray-500">CLP/año</span></p>
+          </div>
+          <button onclick="openPayment('anual')" class="px-4 py-2.5 rounded-xl bg-pinkp text-white text-xs font-bold">Pagar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Agregar Perfil -->
+  <div id="profileModal" class="fixed inset-0 z-50 hidden bg-black/40 flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto fade-in">
       <div class="flex items-center justify-between mb-4">
         <h2 class="text-lg font-extrabold text-graphite">Agregar perfil</h2>
         <button onclick="closeModal('profileModal')" class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 font-bold">✕</button>
       </div>
       <form onsubmit="saveNewProfile(event)" class="space-y-3">
-        <div>
-          <label class="text-xs font-bold text-gray-600">Tipo de etapa</label>
-          <div class="grid grid-cols-2 gap-2 mt-1">
-            <button type="button" id="btnTypeEmbarazo" onclick="setProfileType('embarazo')" class="py-2.5 rounded-2xl border-2 border-pinkp bg-pinkp-light text-xs font-bold text-graphite">🤰 Embarazo</button>
-            <button type="button" id="btnTypeNacido" onclick="setProfileType('nacido')" class="py-2.5 rounded-2xl border-2 border-gray-200 bg-white text-xs font-bold text-gray-500">👶 Bebé / Niño</button>
-          </div>
-          <input type="hidden" id="pType" value="embarazo" />
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="btnTypeEmbarazo" onclick="setProfileType('embarazo')" class="py-2.5 rounded-2xl border-2 border-pinkp bg-pinkp-light text-xs font-bold text-graphite">🤰 Embarazo</button>
+          <button type="button" id="btnTypeNacido" onclick="setProfileType('nacido')" class="py-2.5 rounded-2xl border-2 border-gray-200 bg-white text-xs font-bold text-gray-500">👶 Bebé / Niño</button>
         </div>
-        <div>
-          <label class="text-xs font-bold text-gray-600">Nombre o apodo</label>
-          <input id="pName" type="text" required placeholder="Ej: Bebés en camino o Mateo" class="w-full mt-1 px-3 py-2.5 rounded-2xl border border-gray-200 text-sm focus:outline-none focus:border-aqua"/>
-        </div>
+        <input type="hidden" id="pType" value="embarazo" />
+        <input id="pName" type="text" required placeholder="Nombre o apodo (ej: Bebé en camino)" class="w-full px-3 py-2.5 rounded-2xl border border-gray-200 text-sm"/>
         <div id="embarazoFields" class="space-y-3">
-          <div>
-            <label class="text-xs font-bold text-gray-600">Fecha Probable de Parto (FPP)</label>
-            <input id="pFpp" type="date" class="w-full mt-1 px-3 py-2.5 rounded-2xl border border-gray-200 text-sm focus:outline-none focus:border-pinkp"/>
-          </div>
+          <label class="text-xs font-bold text-gray-600 block">Fecha Probable de Parto (FPP)</label>
+          <input id="pFpp" type="date" class="w-full px-3 py-2.5 rounded-2xl border border-gray-200 text-sm"/>
           <div class="flex items-center justify-between bg-pinkp-light p-3 rounded-2xl">
             <span class="text-xs font-bold text-graphite">¿Embarazo múltiple?</span>
-            <input id="pMultiple" type="checkbox" onchange="toggleMultipleInputs(this.checked)" class="w-5 h-5 accent-pinkp"/>
+            <input id="pMultiple" type="checkbox" onchange="document.getElementById('multipleNamesWrap').classList.toggle('hidden', !this.checked)" class="w-5 h-5 accent-pinkp"/>
           </div>
           <div id="multipleNamesWrap" class="hidden space-y-2">
-            <input id="pBabyA" type="text" placeholder="Nombre Bebé A" value="Bebé A" class="w-full px-3 py-2 rounded-xl border border-pinkp/50 text-xs"/>
-            <input id="pBabyB" type="text" placeholder="Nombre Bebé B" value="Bebé B" class="w-full px-3 py-2 rounded-xl border border-pinkp/50 text-xs"/>
-            <input id="pBabyC" type="text" placeholder="Bebé C (opcional)" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs"/>
+            <input id="pBabyA" type="text" value="Bebé A" class="w-full px-3 py-2 rounded-xl border border-pinkp/50 text-xs"/>
+            <input id="pBabyB" type="text" value="Bebé B" class="w-full px-3 py-2 rounded-xl border border-pinkp/50 text-xs"/>
           </div>
         </div>
-        <div id="nacidoFields" class="hidden space-y-3">
-          <div>
-            <label class="text-xs font-bold text-gray-600">Fecha de nacimiento</label>
-            <input id="pBirth" type="date" class="w-full mt-1 px-3 py-2.5 rounded-2xl border border-gray-200 text-sm focus:outline-none focus:border-aqua"/>
-          </div>
+        <div id="nacidoFields" class="hidden space-y-2">
+          <label class="text-xs font-bold text-gray-600 block">Fecha de nacimiento</label>
+          <input id="pBirth" type="date" class="w-full px-3 py-2.5 rounded-2xl border border-gray-200 text-sm"/>
         </div>
-        <button type="submit" class="w-full py-3 rounded-2xl bg-aqua text-white font-bold text-sm shadow-sm active:scale-95 transition">Guardar perfil</button>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-aqua text-white font-bold text-sm">Guardar perfil</button>
       </form>
     </div>
   </div>
 
-  <!-- Modal: Transición ¡Ya nació! -->
-  <div id="bornModal" class="fixed inset-0 z-50 hidden bg-black/40 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-[400px] rounded-3xl p-5 fade-in">
-      <h2 class="text-lg font-extrabold text-graphite">¡Felicidades, ya nació! 🎉</h2>
-      <p class="text-xs text-gray-500 mt-1">Al guardar, este perfil pasará a modo Bebé y activará el calendario de vacunas y controles.</p>
-      <form onsubmit="confirmBorn(event)" class="space-y-3 mt-4">
-        <input id="bornName" type="text" required placeholder="Nombre definitivo" class="w-full px-3 py-2.5 rounded-2xl border border-gray-200 text-sm"/>
-        <input id="bornDate" type="date" required class="w-full px-3 py-2.5 rounded-2xl border border-gray-200 text-sm"/>
-        <div class="flex gap-2">
-          <button type="button" onclick="closeModal('bornModal')" class="flex-1 py-2.5 rounded-2xl bg-gray-100 text-xs font-bold text-gray-600">Cancelar</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-pinkp text-white text-xs font-bold">Activar modo Bebé</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal: Co-parenting -->
-  <div id="coparentModal" class="fixed inset-0 z-50 hidden bg-black/40 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-[400px] rounded-3xl p-5 fade-in text-center">
-      <div class="w-12 h-12 rounded-2xl bg-lilac-light text-lilac-dark mx-auto flex items-center justify-center mb-3">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-      </div>
-      <h2 class="text-lg font-extrabold text-graphite">Co-parenting familiar</h2>
-      <p class="text-xs text-gray-500 mt-1">Comparte este código con papá, mamá, abuelos o cuidadores para sincronizar controles, vacunas y actividades.</p>
-      <div class="mt-4 bg-lilac-light border border-lilac/40 rounded-2xl p-3 flex items-center justify-between">
-        <span id="inviteCode" class="font-mono font-extrabold text-base text-graphite tracking-wider">DL-2027-K9</span>
-        <button onclick="copyInviteCode()" class="px-3 py-1.5 rounded-xl bg-lilac text-white text-xs font-bold">Copiar</button>
-      </div>
-      <button onclick="closeModal('coparentModal')" class="w-full mt-4 py-2.5 rounded-2xl bg-gray-100 text-xs font-bold text-gray-600">Cerrar</button>
-    </div>
-  </div>
-
-  <!-- Modal: Subir / Agregar Video de Estimulación -->
+  <!-- Modal: Subir Video -->
   <div id="videoModal" class="fixed inset-0 z-50 hidden bg-black/40 flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto fade-in">
+    <div class="bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-5 fade-in">
       <div class="flex items-center justify-between mb-3">
-        <h2 class="text-lg font-extrabold text-graphite">Subir video de estimulación</h2>
+        <h2 class="text-lg font-extrabold text-graphite">Subir video</h2>
         <button onclick="closeModal('videoModal')" class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 font-bold">✕</button>
       </div>
       <form onsubmit="saveNewVideo(event)" class="space-y-3">
         <input id="vTitle" type="text" required placeholder="Título de la actividad" class="w-full px-3 py-2.5 rounded-2xl border border-gray-200 text-sm"/>
-        <div class="grid grid-cols-2 gap-2">
-          <select id="vArea" class="px-3 py-2.5 rounded-2xl border border-gray-200 text-xs font-semibold">
-            <option value="Intelectual">Intelectual</option>
-            <option value="Musical">Musical</option>
-            <option value="Artística">Artística</option>
-            <option value="Lógico-matemático">Lógico-matemático</option>
-            <option value="Sensorial">Sensorial</option>
-            <option value="Motora fina">Motora fina</option>
-            <option value="Motora gruesa">Motora gruesa</option>
-            <option value="Lenguaje">Lenguaje</option>
-          </select>
-          <select id="vAge" class="px-3 py-2.5 rounded-2xl border border-gray-200 text-xs font-semibold">
-            <option value="Embarazo">Embarazo</option>
-            <option value="0-6 meses">0-6 meses</option>
-            <option value="6-12 meses">6-12 meses</option>
-            <option value="1-2 años">1-2 años</option>
-            <option value="2-4 años">2-4 años</option>
-            <option value="4-5 años 11m">4-5 años 11m</option>
-          </select>
-        </div>
-        <textarea id="vDesc" rows="2" required placeholder="Explica brevemente cómo realizar la actividad..." class="w-full px-3 py-2 rounded-2xl border border-gray-200 text-sm"></textarea>
-        <div class="bg-sun-light border border-sun/60 p-3 rounded-2xl space-y-2">
-          <label class="text-xs font-bold text-graphite block">Opción 1: Pegar enlace (YouTube, Vimeo o .mp4)</label>
-          <input id="vUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs bg-white"/>
-          <label class="text-xs font-bold text-graphite block pt-1">Opción 2: Subir video desde tu dispositivo (preview)</label>
-          <input id="vFile" type="file" accept="video/*" class="w-full text-xs"/>
-        </div>
-        <button type="submit" class="w-full py-3 rounded-2xl bg-aqua text-white font-bold text-sm shadow-sm">Publicar actividad</button>
+        <select id="vArea" class="w-full px-3 py-2.5 rounded-2xl border border-gray-200 text-xs font-semibold">
+          <option value="Intelectual">Intelectual</option>
+          <option value="Musical">Musical</option>
+          <option value="Artística">Artística</option>
+          <option value="Lógico-matemático">Lógico-matemático</option>
+          <option value="Sensorial">Sensorial</option>
+          <option value="Motora fina">Motora fina</option>
+          <option value="Motora gruesa">Motora gruesa</option>
+          <option value="Lenguaje">Lenguaje</option>
+        </select>
+        <textarea id="vDesc" rows="2" required placeholder="Descripción breve..." class="w-full px-3 py-2 rounded-2xl border border-gray-200 text-sm"></textarea>
+        <input id="vUrl" type="url" placeholder="Enlace de YouTube o Vimeo" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs"/>
+        <input id="vFile" type="file" accept="video/*" class="w-full text-xs"/>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-aqua text-white font-bold text-sm">Publicar</button>
       </form>
     </div>
   </div>
 
   <script>
-    // ---------- ESTADO GLOBAL Y DATOS PRECARGADOS ----------
-    const STORAGE_KEY = 'dulce_latido_state_v1';
+    // ======= ENLACES DE PAGO FLOW =======
+    const LINK_PAGO_MENSUAL = "https://www.flow.cl/btn.php?token=gece931ef9e528d3b7fa9258d4183ee8f1d4b924";
+    const LINK_PAGO_ANUAL   = "https://www.flow.cl/btn.php?token=d329b75ee4cadc9f76b53508f08ffb703e5f8332";
 
-    function getDefaultState() {
-      const today = new Date();
-      const fpp24 = new Date(today);
-      fpp24.setDate(today.getDate() + (40 - 24) * 7); // ~Semana 24
-      const birthEmma = new Date(today);
-      birthEmma.setMonth(today.getMonth() - 28); // 2 años 4 meses
-
-      return {
-        country: 'CL',
-        activeTab: 'inicio',
-        activeProfileId: 'p1',
-        inviteCode: 'DL-2027-K9',
-        selectedArea: 'Todas',
-        profiles: [
-          {
-            id: 'p1',
-            type: 'embarazo',
-            name: 'Bebés en camino',
-            fpp: fpp24.toISOString().split('T')[0],
-            isMultiple: true,
-            babies: ['Bebé A', 'Bebé B'],
-            milestonesDone: ['e_24_1'],
-            healthDone: ['CL_emb_12']
-          },
-          {
-            id: 'p2',
-            type: 'nacido',
-            name: 'Emma',
-            birthDate: birthEmma.toISOString().split('T')[0],
-            isMultiple: false,
-            babies: [],
-            milestonesDone: ['n_len_1', 'n_mot_1'],
-            healthDone: ['CL_bebe_bcg', 'CL_bebe_3m_rx']
-          }
-        ],
-        activities: [
-          {
-            id: 'act1',
-            title: 'Música suave y voz materna',
-            area: 'Musical',
-            age: 'Embarazo',
-            desc: 'Pon melodías clásicas o cántale suavemente 10 minutos al día para estimular su sistema auditivo.',
-            videoType: 'youtube',
-            videoSrc: 'https://www.youtube.com/embed/1ZYbU82GVz4'
-          },
-          {
-            id: 'act2',
-            title: 'Clasificación de colores con bloques',
-            area: 'Lógico-matemático',
-            age: '2-4 años',
-            desc: 'Invita a tu hijo a agrupar bloques o juguetes por color y tamaño nombrando cada grupo en voz alta.',
-            videoType: 'youtube',
-            videoSrc: 'https://www.youtube.com/embed/ysz5S6PUM-U'
-          },
-          {
-            id: 'act3',
-            title: 'Botella sensorial de calma',
-            area: 'Sensorial',
-            age: '1-2 años',
-            desc: 'Llena una botella plástica transparente con agua, brillantina y aceite para fomentar la atención visual y la calma.',
-            videoType: 'youtube',
-            videoSrc: 'https://www.youtube.com/embed/aqz-KE-bpKQ'
-          },
-          {
-            id: 'act4',
-            title: 'Trazos libres con esponja y témpera',
-            area: 'Artística',
-            age: '2-4 años',
-            desc: 'Fortalece la motricidad fina y la creatividad usando esponjas suaves sobre cartulina grande.',
-            videoType: 'youtube',
-            videoSrc: 'https://www.youtube.com/embed/ScMzIvxBSi4'
-          }
-        ]
-      };
-    }
+    const STORAGE_KEY = 'dulce_latido_app_v2';
+    let authMode = 'register';
 
     let state = loadState();
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : getDefaultState();
+        return raw ? JSON.parse(raw) : { user: null, country: 'CL', activeTab: 'inicio', activeProfileId: null, profiles: [], activities: [] };
       } catch (e) {
-        return getDefaultState();
+        return { user: null, country: 'CL', activeTab: 'inicio', activeProfileId: null, profiles: [], activities: [] };
       }
     }
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
-    // ---------- BASE DE DATOS DE HITOS, SALUD Y SOS ----------
-    const MILESTONES_EMBARAZO = [
-      { id: 'e_24_1', area: 'Auditivo', text: 'Reacciona a sonidos fuertes y reconoce voces familiares.' },
-      { id: 'e_24_2', area: 'Sensorial', text: 'Percibe cambios de luz suave a través del abdomen.' },
-      { id: 'e_24_3', area: 'Motora', text: 'Realiza movimientos coordinados de brazos y piernas.' },
-      { id: 'e_24_4', area: 'Vínculo', text: 'Responde a caricias suaves y respiración relajada materna.' }
-    ];
-    const MILESTONES_NINO = [
-      { id: 'n_cog_1', area: 'Cognitivo', text: 'Encuentra objetos escondidos y disfruta juegos de encaje.' },
-      { id: 'n_len_1', area: 'Lenguaje', text: 'Une 2 o más palabras para pedir lo que necesita.' },
-      { id: 'n_soc_1', area: 'Social', text: 'Imita acciones de adultos y muestra empatía básica.' },
-      { id: 'n_mot_1', area: 'Motora gruesa', text: 'Corre con mayor equilibrio y patea una pelota hacia adelante.' },
-      { id: 'n_fin_1', area: 'Motora fina', text: 'Apila torres de 6 o más cubos y pasa páginas de un cuento.' },
-      { id: 'n_aud_1', area: 'Auditivo/Visual', text: 'Identifica sonidos cotidianos y señala imágenes nombradas.' }
-    ];
-
-    const HEALTH_BY_COUNTRY = {
-      CL: {
-        name: 'Chile (PNI / Control Niño Sano)',
-        embarazo: [
-          { id: 'CL_emb_8', type: 'Ecografía', title: 'Ecografía transvaginal temprana', when: 'Sem. 6-10' },
-          { id: 'CL_emb_12', type: 'Ecografía', title: 'Ecografía Doppler 11-14 semanas', when: 'Sem. 11-14' },
-          { id: 'CL_emb_22', type: 'Ecografía', title: 'Ecografía morfológica detallada', when: 'Sem. 20-24' },
-          { id: 'CL_emb_26', type: 'Examen', title: 'Test de tolerancia a la glucosa (sangre)', when: 'Sem. 24-28' },
-          { id: 'CL_emb_28', type: 'Vacuna', title: 'Vacuna dTpa materna', when: 'Desde sem. 28' }
-        ],
-        nacido: [
-          { id: 'CL_bebe_bcg', type: 'Vacuna', title: 'Vacuna BCG + Hepatitis B', when: 'Recién nacido' },
-          { id: 'CL_bebe_2m', type: 'Vacuna', title: 'Hexavalente + Neumocócica (1ª dosis)', when: '2 meses' },
-          { id: 'CL_bebe_3m_rx', type: 'Examen', title: 'Radiografía de caderas (displasia)', when: '3 meses' },
-          { id: 'CL_bebe_12m', type: 'Vacuna', title: 'Tres Vírica (1ª dosis) + Control pediátrico', when: '12 meses' }
-        ]
-      },
-      AR: {
-        name: 'Argentina (Calendario Nacional)',
-        embarazo: [
-          { id: 'AR_emb_12', type: 'Ecografía', title: 'Ecografía obstétrica + NT', when: 'Sem. 11-14' },
-          { id: 'AR_emb_20', type: 'Vacuna', title: 'Triple Bacteriana Acelular (dTpa)', when: 'Desde sem. 20' },
-          { id: 'AR_emb_24', type: 'Examen', title: 'Curva de tolerancia a la glucosa', when: 'Sem. 24-28' }
-        ],
-        nacido: [
-          { id: 'AR_bebe_rn', type: 'Vacuna', title: 'BCG + Hepatitis B neonatal', when: 'Recién nacido' },
-          { id: 'AR_bebe_2m', type: 'Vacuna', title: 'Quíntuple + Neumococo + Rotavirus', when: '2 meses' },
-          { id: 'AR_bebe_12m', type: 'Vacuna', title: 'Triple Viral + Hepatitis A', when: '12 meses' }
-        ]
-      },
-      MX: {
-        name: 'México (Cartilla Nacional de Salud)',
-        embarazo: [
-          { id: 'MX_emb_12', type: 'Ecografía', title: 'Ultrasonido obstétrico primer trimestre', when: 'Sem. 11-14' },
-          { id: 'MX_emb_22', type: 'Ecografía', title: 'Ultrasonido estructural', when: 'Sem. 20-24' },
-          { id: 'MX_emb_28', type: 'Vacuna', title: 'Vacuna Tdpa materna', when: 'Sem. 20-32' }
-        ],
-        nacido: [
-          { id: 'MX_bebe_rn', type: 'Vacuna', title: 'BCG + Hepatitis B + Tamiz neonatal', when: 'Recién nacido' },
-          { id: 'MX_bebe_2m', type: 'Vacuna', title: 'Hexavalente + Rotavirus + Neumococo', when: '2 meses' },
-          { id: 'MX_bebe_12m', type: 'Vacuna', title: 'SRP (Triple viral) + Control', when: '12 meses' }
-        ]
-      }
-    };
-
-    const SOS_GUIDES = [
-      {
-        title: 'Pataletas / berrinches',
-        emoji: '🌪️',
-        brain: 'Su corteza prefrontal aún no madura para frenar la emoción intensa; no manipula, se desborda.',
-        avoid: 'Gritar, amenazar, razonar en pleno llanto o castigar.',
-        steps: '1. Baja a su altura y mantén voz calma. 2. Valida: "Estás enojado porque querías seguir jugando". 3. Ofrece abrazo o espacio seguro y espera a que baje la ola.'
-      },
-      {
-        title: 'La etapa del "no"',
-        emoji: '🙅',
-        brain: 'Está descubriendo su propia identidad y autonomía; decir "no" es una señal saludable de crecimiento.',
-        avoid: 'Luchar por poder con cada orden pequeña.',
-        steps: '1. Da opciones cerradas ("¿Polera azul o amarilla?"). 2. Anticipa los cambios ("En 5 minutos guardamos"). 3. Refuerza cuando sí coopera.'
-      },
-      {
-        title: 'Rechazo de alimentos',
-        emoji: '🥦',
-        brain: 'La selectividad alimentaria (neofobia) es evolutiva; necesitan ver un alimento varias veces antes de probarlo.',
-        avoid: 'Obligar a comer, premiar con postre o distraer con pantallas.',
-        steps: '1. Ofrece el alimento nuevo junto a uno seguro. 2. Deja que lo toque u huela sin presión. 3. Come en familia dando el ejemplo.'
-      },
-      {
-        title: 'Gritos',
-        emoji: '📢',
-        brain: 'Si aún no tiene suficiente vocabulario emocional, usa el volumen para llamar la atención o expresar frustración.',
-        avoid: 'Responder gritando más fuerte.',
-        steps: '1. Susurra para que baje el volumen para escucharte. 2. Modela: "Te escucho mejor con voz suave". 3. Felicita el intento.'
-      },
-      {
-        title: 'Mordidas',
-        emoji: '😬',
-        brain: 'Suele ocurrir por impulsividad, cansancio o dificultad para expresar enojo con palabras.',
-        avoid: 'Morder de vuelta o etiquetarlo como "niño malo".',
-        steps: '1. Detén el acto con firmeza tranquila ("No se muerde, duele"). 2. Consuela primero al niño herido. 3. Enséñale a decir "para" o pedir ayuda.'
-      },
-      {
-        title: 'Control de esfínteres',
-        emoji: '🚽',
-        brain: 'Requiere madurez física y neurológica para avisar antes de hacerse pipí o caca.',
-        avoid: 'Apurar el proceso por comparación o retar ante accidentes.',
-        steps: '1. Observa señales de interés. 2. Invita sin presión en momentos de transición. 3. Trata los accidentes con total naturalidad.'
-      }
-    ];
-
-    // ---------- UTILIDADES DE EDAD Y SEMANAS ----------
-    function getActiveProfile() {
-      return state.profiles.find(p => p.id === state.activeProfileId) || state.profiles[0];
-    }
-    function calcPregnancyWeek(fppStr) {
-      const fpp = new Date(fppStr + 'T12:00:00');
-      const now = new Date();
-      const diffDays = Math.round((fpp - now) / (1000 * 60 * 60 * 24));
-      const week = Math.max(1, Math.min(42, 40 - Math.floor(diffDays / 7)));
-      return week;
-    }
-    function calcAgeText(birthStr) {
-      const birth = new Date(birthStr + 'T12:00:00');
-      const now = new Date();
-      let years = now.getFullYear() - birth.getFullYear();
-      let months = now.getMonth() - birth.getMonth();
-      let days = now.getDate() - birth.getDate();
-      if (days < 0) { months--; days += 30; }
-      if (months < 0) { years--; months += 12; }
-      if (years > 0) return `${years} ${years === 1 ? 'año' : 'años'} y ${months} m`;
-      if (months > 0) return `${months} ${months === 1 ? 'mes' : 'meses'} y ${days} d`;
-      return `${Math.max(0, days)} días`;
-    }
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.remove('hidden');
-      setTimeout(() => el.classList.add('hidden'), 2400);
-    }
-    function toYoutubeEmbed(url) {
-      if (!url) return '';
-      if (url.includes('youtube.com/embed/')) return url;
-      const m = url.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-      return m ? `https://www.youtube.com/embed/${m[1]}` : url;
+      setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
-    // ---------- RENDERIZADO DE UI ----------
-    function renderHeaderChips() {
-      const wrap = document.getElementById('profileChips');
-      document.getElementById('countrySelect').value = state.country;
-      wrap.innerHTML = state.profiles.map(p => {
-        const active = p.id === state.activeProfileId;
-        const icon = p.type === 'embarazo' ? '🤰' : '👶';
-        const badge = p.type === 'embarazo' ? `Sem. ${calcPregnancyWeek(p.fpp)}` : calcAgeText(p.birthDate).split(' ')[0] + (calcAgeText(p.birthDate).includes('año') ? 'a' : 'm');
-        return `
-          <button onclick="selectProfile('${p.id}')" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-2xl text-xs font-bold border transition ${active ? (p.type === 'embarazo' ? 'bg-pinkp-light border-pinkp text-graphite' : 'bg-aqua-light border-aqua text-graphite') : 'bg-gray-50 border-gray-200 text-gray-500'}">
-            <span>${icon}</span>
-            <span>${p.name}</span>
-            <span class="text-[10px] opacity-75">${badge}</span>
-          </button>`;
-      }).join('') + `
-        <button onclick="openModal('profileModal')" class="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-2xl text-xs font-bold bg-white border border-dashed border-aqua text-aqua-dark hover:bg-aqua-light">
-          + Agregar
-        </button>`;
-    }
-
-    function renderNav() {
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const isActive = btn.dataset.tab === state.activeTab;
-        btn.className = `nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-2xl text-[11px] font-semibold transition ${isActive ? 'text-aqua-dark bg-aqua-light' : 'text-gray-400'}`;
-      });
-    }
-
-    function renderMain() {
-      const main = document.getElementById('mainContent');
-      const p = getActiveProfile();
-      if (!p) return;
-
-      if (state.activeTab === 'inicio') {
-        const isEmb = p.type === 'embarazo';
-        const ageLabel = isEmb ? `Semana ${calcPregnancyWeek(p.fpp)} de gestación` : calcAgeText(p.birthDate);
-        const countryInfo = HEALTH_BY_COUNTRY[state.country];
-        main.innerHTML = `
-          <div class="space-y-4 fade-in">
-            <!-- Tarjeta resumen perfil activo -->
-            <div class="rounded-3xl p-5 ${isEmb ? 'bg-gradient-to-br from-pinkp-light to-lilac-light border border-pinkp/30' : 'bg-gradient-to-br from-aqua-light to-skyp-light border border-aqua/30'} shadow-sm">
-              <div class="flex items-start justify-between">
-                <div>
-                  <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/80 text-graphite">${isEmb ? 'Modo Embarazo' : 'Modo Crianza'} · ${state.country}</span>
-                  <h2 class="text-xl font-extrabold text-graphite mt-2">${p.name}</h2>
-                  <p class="text-sm font-semibold text-gray-600">${ageLabel}</p>
-                  ${p.isMultiple ? `<p class="text-xs font-bold text-pinkp-dark mt-1">✨ Embarazo múltiple: ${p.babies.join(' · ')}</p>` : ''}
-                </div>
-                <div class="text-3xl">${isEmb ? '🤰' : '🧸'}</div>
-              </div>
-              ${isEmb ? `<button onclick="openBornModal()" class="mt-4 w-full py-2.5 rounded-2xl bg-white text-pinkp-dark font-extrabold text-xs shadow-sm border border-pinkp/40 active:scale-95 transition">¡Ya nació! Pasar a modo Bebé 🎉</button>` : ''}
-            </div>
-
-            <!-- Hoy en casa (alertas cruzadas) -->
-            <div class="bg-white rounded-3xl p-4 border border-gray-100 shadow-sm">
-              <div class="flex items-center justify-between mb-2">
-                <h3 class="text-sm font-extrabold text-graphite">Hoy en casa</h3>
-                <span class="text-[11px] font-bold text-lilac-dark bg-lilac-light px-2 py-0.5 rounded-full">${state.profiles.length} perfiles</span>
-              </div>
-              <div class="space-y-2">
-                ${state.profiles.map(item => `
-                  <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-warmbg border border-gray-100">
-                    <span class="text-lg">${item.type === 'embarazo' ? '🩺' : '💉'}</span>
-                    <div class="flex-1 min-w-0">
-                      <p class="text-xs font-bold text-graphite truncate">${item.name}</p>
-                      <p class="text-[11px] text-gray-500">${item.type === 'embarazo' ? `Revisa controles de semana ${calcPregnancyWeek(item.fpp)} (${countryInfo.name.split(' ')[0]})` : `Próximos hitos y vacunas según ${countryInfo.name}`}</p>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-
-            <!-- Accesos rápidos -->
-            <div class="grid grid-cols-2 gap-3">
-              <button onclick="switchTab('estimulacion')" class="p-4 rounded-3xl bg-sun-light border border-sun/60 text-left shadow-sm active:scale-95 transition">
-                <span class="text-xl">🎬</span>
-                <p class="text-xs font-extrabold text-graphite mt-2">Estimulación</p>
-                <p class="text-[11px] text-gray-500">${state.activities.length} videos y guías</p>
-              </button>
-              <button onclick="openCoparentingModal()" class="p-4 rounded-3xl bg-lilac-light border border-lilac/40 text-left shadow-sm active:scale-95 transition">
-                <span class="text-xl">🤝</span>
-                <p class="text-xs font-extrabold text-graphite mt-2">Co-parenting</p>
-                <p class="text-[11px] text-gray-500">Invitar familia</p>
-              </button>
-            </div>
-          </div>`;
-      }
-
-      if (state.activeTab === 'estimulacion') {
-        const areas = ['Todas', 'Intelectual', 'Musical', 'Artística', 'Lógico-matemático', 'Sensorial', 'Motora fina', 'Motora gruesa', 'Lenguaje'];
-        const list = state.selectedArea === 'Todas' ? state.activities : state.activities.filter(a => a.area === state.selectedArea);
-        main.innerHTML = `
-          <div class="space-y-4 fade-in">
-            <div class="flex items-center justify-between">
-              <div>
-                <h2 class="text-lg font-extrabold text-graphite">Estimulación</h2>
-                <p class="text-xs text-gray-500">Videos y actividades por área</p>
-              </div>
-              <button onclick="openModal('videoModal')" class="px-3 py-2 rounded-2xl bg-aqua text-white text-xs font-bold shadow-sm">+ Subir video</button>
-            </div>
-
-            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-              ${areas.map(a => `
-                <button onclick="filterArea('${a}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition ${state.selectedArea === a ? 'bg-sun border-sun-dark/40 text-graphite' : 'bg-white border-gray-200 text-gray-500'}">${a}</button>
-              `).join('')}
-            </div>
-
-            <div class="space-y-4">
-              ${list.map(act => `
-                <div class="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm">
-                  <div class="aspect-video bg-gray-900 w-full">
-                    ${act.videoType === 'file'
-                      ? `<video src="${act.videoSrc}" controls class="w-full h-full object-cover"></video>`
-                      : `<iframe src="${act.videoSrc}" class="w-full h-full" frameborder="0" allowfullscreen></iframe>`}
-                  </div>
-                  <div class="p-4">
-                    <div class="flex items-center gap-2 mb-1.5">
-                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sun-light text-graphite">${act.area}</span>
-                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-aqua-light text-aqua-dark">${act.age}</span>
-                    </div>
-                    <h3 class="text-sm font-extrabold text-graphite">${act.title}</h3>
-                    <p class="text-xs text-gray-500 mt-1">${act.desc}</p>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>`;
-      }
-
-      if (state.activeTab === 'hitos') {
-        const list = p.type === 'embarazo' ? MILESTONES_EMBARAZO : MILESTONES_NINO;
-        const done = list.filter(m => p.milestonesDone.includes(m.id)).length;
-        const pct = Math.round((done / list.length) * 100);
-        main.innerHTML = `
-          <div class="space-y-4 fade-in">
-            <div>
-              <h2 class="text-lg font-extrabold text-graphite">Hitos del desarrollo</h2>
-              <p class="text-xs text-gray-500">${p.name} · ${p.type === 'embarazo' ? 'Estimulación prenatal' : 'Progreso por áreas'}</p>
-            </div>
-            <div class="bg-white rounded-3xl p-4 border border-gray-100 shadow-sm">
-              <div class="flex items-center justify-between text-xs font-bold mb-2">
-                <span>Progreso completado</span>
-                <span class="text-aqua-dark">${done}/${list.length} (${pct}%)</span>
-              </div>
-              <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
-                <div class="h-full bg-aqua rounded-full transition-all" style="width:${pct}%"></div>
-              </div>
-            </div>
-            <div class="space-y-2.5">
-              ${list.map(m => {
-                const checked = p.milestonesDone.includes(m.id);
-                return `
-                  <label class="flex items-start gap-3 bg-white p-3.5 rounded-2xl border ${checked ? 'border-aqua bg-aqua-light/30' : 'border-gray-100'} shadow-sm cursor-pointer">
-                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleMilestone('${m.id}')" class="mt-0.5 w-5 h-5 accent-aqua rounded"/>
-                    <div>
-                      <span class="text-[10px] font-bold uppercase tracking-wide text-lilac-dark">${m.area}</span>
-                      <p class="text-xs font-semibold text-graphite mt-0.5 ${checked ? 'line-through opacity-60' : ''}">${m.text}</p>
-                    </div>
-                  </label>`;
-              }).join('')}
-            </div>
-          </div>`;
-      }
-
-      if (state.activeTab === 'salud') {
-        const cData = HEALTH_BY_COUNTRY[state.country];
-        const items = p.type === 'embarazo' ? cData.embarazo : cData.nacido;
-        main.innerHTML = `
-          <div class="space-y-4 fade-in">
-            <div class="bg-skyp-light border border-skyp/40 rounded-3xl p-4">
-              <p class="text-[11px] font-bold text-skyp-dark uppercase">Calendario activo</p>
-              <h2 class="text-base font-extrabold text-graphite mt-0.5">${cData.name}</h2>
-              <p class="text-[11px] text-gray-600 mt-1">Guía informativa preventiva. Confirma fechas con tu médico o matrona.</p>
-            </div>
-
-            <div class="space-y-2.5">
-              ${items.map(it => {
-                const checked = p.healthDone.includes(it.id);
-                return `
-                  <div class="bg-white rounded-2xl p-3.5 border ${checked ? 'border-skyp bg-skyp-light/30' : 'border-gray-100'} shadow-sm">
-                    <div class="flex items-start justify-between gap-2">
-                      <label class="flex items-start gap-2.5 cursor-pointer flex-1">
-                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleHealth('${it.id}')" class="mt-0.5 w-5 h-5 accent-skyp"/>
-                        <div>
-                          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-skyp-light text-graphite">${it.type} · ${it.when}</span>
-                          <p class="text-xs font-bold text-graphite mt-1 ${checked ? 'line-through opacity-60' : ''}">${it.title}</p>
-                        </div>
-                      </label>
-                      <button onclick="downloadICS('${it.title}', '${it.when}')" class="shrink-0 text-[10px] font-bold px-2.5 py-1.5 rounded-xl bg-gray-100 text-graphite hover:bg-sun-light">📅 .ics</button>
-                    </div>
-                  </div>`;
-              }).join('')}
-            </div>
-
-            ${p.type === 'embarazo' ? `
-              <div class="bg-pinkp-light border border-pinkp/40 rounded-3xl p-4">
-                <h3 class="text-xs font-extrabold text-graphite">🚫 Qué evitar en el embarazo</h3>
-                <p class="text-[11px] text-gray-600 mt-1">Alcohol, tabaco, carnes o pescados crudos, quesos sin pasteurizar y exceso de cafeína.</p>
-              </div>` : `
-              <div class="bg-lilac-light border border-lilac/40 rounded-3xl p-4">
-                <h3 class="text-xs font-extrabold text-graphite">🤱 Tips de lactancia y cuidados</h3>
-                <p class="text-[11px] text-gray-600 mt-1">Asegura un agarre profundo (boca bien abierta), mantente hidratada y descansa cada vez que sea posible.</p>
-              </div>`}
-          </div>`;
-      }
-
-      if (state.activeTab === 'sos') {
-        main.innerHTML = `
-          <div class="space-y-3 fade-in">
-            <div>
-              <h2 class="text-lg font-extrabold text-graphite">SOS Crianza</h2>
-              <p class="text-xs text-gray-500">Guías rápidas para momentos difíciles</p>
-            </div>
-            ${SOS_GUIDES.map(g => `
-              <details class="bg-white rounded-3xl p-4 border border-gray-100 shadow-sm group">
-                <summary class="flex items-center justify-between cursor-pointer list-none font-extrabold text-sm text-graphite">
-                  <span>${g.emoji} ${g.title}</span>
-                  <span class="text-gray-400 text-xs group-open:rotate-180 transition">▼</span>
-                </summary>
-                <div class="mt-3 space-y-2 text-xs text-gray-600 border-t border-gray-100 pt-3">
-                  <p><strong class="text-lilac-dark">Qué pasa en su cerebro:</strong> ${g.brain}</p>
-                  <p><strong class="text-pinkp-dark">Qué evitar:</strong> ${g.avoid}</p>
-                  <p><strong class="text-aqua-dark">Qué hacer paso a paso:</strong> ${g.steps}</p>
-                </div>
-              </details>
-            `).join('')}
-          </div>`;
+    function openPayment(tipo) {
+      const url = tipo === 'anual' ? LINK_PAGO_ANUAL : LINK_PAGO_MENSUAL;
+      if (url) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else {
+        const monto = tipo === 'anual' ? '$50.000 CLP/año' : '$4.990 CLP/mes';
+        showToast(`Plan ${tipo} (${monto}): pega tu link de Flow/Mercado Pago en index.html`);
       }
     }
 
-    function renderAll() {
-      renderHeaderChips();
-      renderNav();
-      renderMain();
+    // ------- AUTH -------
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('authNameWrap').classList.toggle('hidden', !isReg);
+      document.getElementById('authCountryWrap').classList.toggle('hidden', !isReg);
+      document.getElementById('authSubmitBtn').textContent = isReg ? 'Crear mi cuenta gratis' : 'Entrar a Dulce Latido';
+      document.getElementById('authTabRegister').className = isReg ? 'py-2 rounded-xl text-xs font-bold bg-white text-graphite shadow-sm transition' : 'py-2 rounded-xl text-xs font-bold text-gray-500 transition';
+      document.getElementById('authTabLogin').className = !isReg ? 'py-2 rounded-xl text-xs font-bold bg-white text-graphite shadow-sm transition' : 'py-2 rounded-xl text-xs font-bold text-gray-500 transition';
     }
 
-    // ---------- ACCIONES ----------
-    function switchTab(tab) { state.activeTab = tab; saveState(); renderAll(); }
-    function selectProfile(id) { state.activeProfileId = id; saveState(); renderAll(); }
-    function changeCountry(c) { state.country = c; saveState(); renderAll(); showToast(`País actualizado a ${c}`); }
-    function filterArea(a) { state.selectedArea = a; renderMain(); }
-
-    function toggleMilestone(id) {
-      const p = getActiveProfile();
-      p.milestonesDone = p.milestonesDone.includes(id)
-        ? p.milestonesDone.filter(x => x !== id)
-        : [...p.milestonesDone, id];
-      saveState(); renderMain();
-    }
-    function toggleHealth(id) {
-      const p = getActiveProfile();
-      p.healthDone = p.healthDone.includes(id)
-        ? p.healthDone.filter(x => x !== id)
-        : [...p.healthDone, id];
-      saveState(); renderMain();
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('authEmail').value.trim();
+      const name = document.getElementById('authName').value.trim() || email.split('@')[0];
+      const country = document.getElementById('authCountry').value;
+      state.user = { name, email };
+      if (authMode === 'register') state.country = country;
+      saveState();
+      renderView();
+      showToast(authMode === 'register' ? '¡Cuenta creada! Agrega tu primer perfil.' : '¡Bienvenida de vuelta!');
     }
 
-    function downloadICS(title, when) {
-      const ics = [
-        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Dulce Latido//ES',
-        'BEGIN:VEVENT', `SUMMARY:Dulce Latido - ${title}`,
-        `DESCRIPTION:Recordatorio (${when})`,
-        'DTSTART:20270201T100000Z', 'DTEND:20270201T110000Z',
-        'END:VEVENT', 'END:VCALENDAR'
-      ].join('\r\n');
-      const blob = new Blob([ics], { type: 'text/calendar' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `dulce-latido-${title.toLowerCase().replace(/\s+/g,'-')}.ics`;
-      a.click();
-      showToast('Evento descargado (.ics)');
+    function logout() {
+      state.user = null;
+      saveState();
+      renderView();
     }
 
+    // ------- UTILIDADES -------
     function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-    function openCoparentingModal() {
-      document.getElementById('inviteCode').textContent = state.inviteCode;
-      openModal('coparentModal');
+    function switchTab(tab) { state.activeTab = tab; saveState(); renderApp(); }
+    function selectProfile(id) { state.activeProfileId = id; saveState(); renderApp(); }
+    function changeCountry(c) { state.country = c; saveState(); renderApp(); showToast(`País actualizado a ${c}`); }
+    function getActiveProfile() { return state.profiles.find(p => p.id === state.activeProfileId) || state.profiles[0] || null; }
+
+    function calcPregnancyWeek(fppStr) {
+      const fpp = new Date(fppStr + 'T12:00:00');
+      const diffDays = Math.round((fpp - new Date()) / (1000 * 60 * 60 * 24));
+      return Math.max(1, Math.min(42, 40 - Math.floor(diffDays / 7)));
     }
-    function copyInviteCode() {
-      const input = document.createElement('input');
-      input.value = state.inviteCode;
-      document.body.appendChild(input);
-      input.select();
-      document.execCommand('copy');
-      document.body.removeChild(input);
-      showToast('Código copiado para compartir');
+    function calcAgeText(birthStr) {
+      const birth = new Date(birthStr + 'T12:00:00');
+      const now = new Date();
+      let y = now.getFullYear() - birth.getFullYear(), m = now.getMonth() - birth.getMonth();
+      if (m < 0) { y--; m += 12; }
+      return y > 0 ? `${y} ${y === 1 ? 'año' : 'años'} y ${m} m` : `${Math.max(0, m)} meses`;
     }
 
     function setProfileType(t) {
@@ -818,106 +371,139 @@
       const isEmb = t === 'embarazo';
       document.getElementById('embarazoFields').classList.toggle('hidden', !isEmb);
       document.getElementById('nacidoFields').classList.toggle('hidden', isEmb);
-      document.getElementById('btnTypeEmbarazo').className = isEmb
-        ? 'py-2.5 rounded-2xl border-2 border-pinkp bg-pinkp-light text-xs font-bold text-graphite'
-        : 'py-2.5 rounded-2xl border-2 border-gray-200 bg-white text-xs font-bold text-gray-500';
-      document.getElementById('btnTypeNacido').className = !isEmb
-        ? 'py-2.5 rounded-2xl border-2 border-aqua bg-aqua-light text-xs font-bold text-graphite'
-        : 'py-2.5 rounded-2xl border-2 border-gray-200 bg-white text-xs font-bold text-gray-500';
+      document.getElementById('btnTypeEmbarazo').className = isEmb ? 'py-2.5 rounded-2xl border-2 border-pinkp bg-pinkp-light text-xs font-bold text-graphite' : 'py-2.5 rounded-2xl border-2 border-gray-200 bg-white text-xs font-bold text-gray-500';
+      document.getElementById('btnTypeNacido').className = !isEmb ? 'py-2.5 rounded-2xl border-2 border-aqua bg-aqua-light text-xs font-bold text-graphite' : 'py-2.5 rounded-2xl border-2 border-gray-200 bg-white text-xs font-bold text-gray-500';
     }
-    function toggleMultipleInputs(checked) {
-      document.getElementById('multipleNamesWrap').classList.toggle('hidden', !checked);
-    }
+
     function saveNewProfile(e) {
       e.preventDefault();
       const type = document.getElementById('pType').value;
-      const name = document.getElementById('pName').value.trim();
       const newP = {
         id: 'p_' + Date.now(),
-        type, name,
+        type,
+        name: document.getElementById('pName').value.trim(),
         fpp: document.getElementById('pFpp').value || new Date().toISOString().split('T')[0],
         birthDate: document.getElementById('pBirth').value || new Date().toISOString().split('T')[0],
         isMultiple: type === 'embarazo' && document.getElementById('pMultiple').checked,
-        babies: [],
-        milestonesDone: [],
-        healthDone: []
+        babies: type === 'embarazo' && document.getElementById('pMultiple').checked ? [document.getElementById('pBabyA').value, document.getElementById('pBabyB').value].filter(Boolean) : []
       };
-      if (newP.isMultiple) {
-        ['pBabyA', 'pBabyB', 'pBabyC'].forEach(id => {
-          const v = document.getElementById(id).value.trim();
-          if (v) newP.babies.push(v);
-        });
-      }
       state.profiles.push(newP);
       state.activeProfileId = newP.id;
       saveState();
       closeModal('profileModal');
       e.target.reset();
-      renderAll();
+      renderApp();
       showToast('Perfil agregado');
     }
 
-    function openBornModal() {
-      const p = getActiveProfile();
-      document.getElementById('bornName').value = p.name;
-      document.getElementById('bornDate').value = new Date().toISOString().split('T')[0];
-      openModal('bornModal');
-    }
-    function confirmBorn(e) {
-      e.preventDefault();
-      const p = getActiveProfile();
-      p.type = 'nacido';
-      p.isMultiple = false;
-      p.name = document.getElementById('bornName').value.trim();
-      p.birthDate = document.getElementById('bornDate').value;
-      saveState();
-      closeModal('bornModal');
-      renderAll();
-      showToast('¡Bienvenido! Perfil pasado a modo Bebé');
+    function toYoutubeEmbed(url) {
+      if (!url) return '';
+      const m = url.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}` : url;
     }
 
     function saveNewVideo(e) {
       e.preventDefault();
-      const title = document.getElementById('vTitle').value.trim();
-      const area = document.getElementById('vArea').value;
-      const age = document.getElementById('vAge').value;
-      const desc = document.getElementById('vDesc').value.trim();
       const url = document.getElementById('vUrl').value.trim();
       const file = document.getElementById('vFile').files[0];
-      if (!url && !file) { showToast('Agrega un enlace o selecciona un video'); return; }
-
-      const newAct = {
+      if (!url && !file) { showToast('Agrega un enlace o video'); return; }
+      state.activities.unshift({
         id: 'act_' + Date.now(),
-        title, area, age, desc,
+        title: document.getElementById('vTitle').value.trim(),
+        area: document.getElementById('vArea').value,
+        desc: document.getElementById('vDesc').value.trim(),
         videoType: file ? 'file' : 'youtube',
         videoSrc: file ? URL.createObjectURL(file) : toYoutubeEmbed(url)
-      };
-      state.activities.unshift(newAct);
+      });
       saveState();
       closeModal('videoModal');
       e.target.reset();
-      renderMain();
-      showToast('Video de estimulación publicado');
+      renderApp();
+      showToast('Video publicado');
     }
 
-    // ---------- INICIALIZACIÓN ----------
-    window.addEventListener('load', () => {
-      renderAll();
-      setTimeout(() => {
-        const splash = document.getElementById('splash');
-        if (splash) splash.classList.add('splash-hide');
-        setTimeout(() => splash && splash.remove(), 500);
-      }, 900);
-    });
+    // ------- RENDER -------
+    function renderView() {
+      const loggedIn = Boolean(state.user);
+      document.getElementById('authScreen').classList.toggle('hidden', loggedIn);
+      document.getElementById('appScreen').classList.toggle('hidden', !loggedIn);
+      if (loggedIn) renderApp();
+    }
+
+    function renderApp() {
+      document.getElementById('userGreeting').textContent = `Hola, ${state.user.name}`;
+      document.getElementById('countrySelect').value = state.country;
+
+      const wrap = document.getElementById('profileChips');
+      wrap.innerHTML = state.profiles.map(p => {
+        const active = p.id === state.activeProfileId;
+        return `<button onclick="selectProfile('${p.id}')" class="shrink-0 px-3 py-1.5 rounded-2xl text-xs font-bold border ${active ? 'bg-aqua-light border-aqua text-graphite' : 'bg-gray-50 border-gray-200 text-gray-500'}">${p.type === 'embarazo' ? '🤰' : '👶'} ${p.name}</button>`;
+      }).join('') + `<button onclick="openModal('profileModal')" class="shrink-0 px-3 py-1.5 rounded-2xl text-xs font-bold bg-white border border-dashed border-aqua text-aqua-dark">+ Agregar</button>`;
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.className = `nav-btn flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-2xl text-[11px] font-semibold ${btn.dataset.tab === state.activeTab ? 'text-aqua-dark bg-aqua-light' : 'text-gray-400'}`;
+      });
+
+      const main = document.getElementById('mainContent');
+      const p = getActiveProfile();
+
+      if (state.activeTab === 'inicio') {
+        if (!p) {
+          main.innerHTML = `
+            <div class="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm text-center space-y-3 mt-4">
+              <div class="text-4xl">👶</div>
+              <h2 class="text-lg font-extrabold text-graphite">¡Bienvenida a Dulce Latido!</h2>
+              <p class="text-xs text-gray-500">Agrega tu primer perfil (embarazo único, múltiple o bebé/niño) para activar tu calendario de salud, vacunas y estimulación.</p>
+              <button onclick="openModal('profileModal')" class="w-full py-3 rounded-2xl bg-aqua text-white font-bold text-sm">+ Agregar mi primer perfil</button>
+            </div>`;
+        } else {
+          main.innerHTML = `
+            <div class="space-y-4">
+              <div class="rounded-3xl p-5 bg-gradient-to-br ${p.type === 'embarazo' ? 'from-pinkp-light to-lilac-light border-pinkp/30' : 'from-aqua-light to-skyp-light border-aqua/30'} border">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/80">${p.type === 'embarazo' ? 'Embarazo' : 'Bebé / Niño'} · ${state.country}</span>
+                <h2 class="text-xl font-extrabold text-graphite mt-2">${p.name}</h2>
+                <p class="text-sm font-semibold text-gray-600">${p.type === 'embarazo' ? 'Semana ' + calcPregnancyWeek(p.fpp) : calcAgeText(p.birthDate)}</p>
+              </div>
+              <button onclick="openModal('plansModal')" class="w-full p-4 rounded-3xl bg-white border border-sun text-left shadow-sm flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-extrabold text-graphite">⭐ Activa Dulce Latido Premium</p>
+                  <p class="text-[11px] text-gray-500">$4.990/mes o $50.000/año</p>
+                </div>
+                <span class="text-xs font-bold text-aqua-dark">Ver →</span>
+              </button>
+            </div>`;
+        }
+      } else if (state.activeTab === 'estimulacion') {
+        main.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-extrabold text-graphite">Estimulación</h2>
+              <button onclick="openModal('videoModal')" class="px-3 py-2 rounded-2xl bg-aqua text-white text-xs font-bold">+ Subir video</button>
+            </div>
+            ${state.activities.length === 0 ? `<div class="bg-white rounded-3xl p-6 text-center text-xs text-gray-500 border border-gray-100">Aún no hay videos cargados. Pulsa <strong>+ Subir video</strong> para agregar tu primer ejemplo.</div>` : state.activities.map(a => `
+              <div class="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm">
+                <div class="aspect-video bg-gray-900">
+                  ${a.videoType === 'file' ? `<video src="${a.videoSrc}" controls class="w-full h-full"></video>` : `<iframe src="${a.videoSrc}" class="w-full h-full" frameborder="0" allowfullscreen></iframe>`}
+                </div>
+                <div class="p-4">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sun-light">${a.area}</span>
+                  <h3 class="text-sm font-extrabold text-graphite mt-1">${a.title}</h3>
+                  <p class="text-xs text-gray-500 mt-1">${a.desc}</p>
+                </div>
+              </div>`).join('')}
+          </div>`;
+      } else {
+        main.innerHTML = `<div class="bg-white rounded-3xl p-6 text-center text-xs text-gray-500 border border-gray-100">Sección <strong>${state.activeTab.toUpperCase()}</strong> lista para conectar con tus archivos JSON (<code>salud_${state.country}.json</code>).</div>`;
+      }
+    }
+
+    window.addEventListener('load', renderView);
   </script>
 
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker
-          .register('./sw.js')
-          .then(() => console.log('Dulce Latido SW registrado'))
-          .catch((err) => console.error('Error al registrar SW:', err));
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
   </script>
